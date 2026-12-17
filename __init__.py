@@ -49,9 +49,21 @@ try:
 except NameError:
     mod_emailgpt_session = None
 
+def to_seconds(timeout_value, default):
+    timeout = default
+    if timeout_value not in (None, ""):
+        try:
+            timeout = float(timeout_value)
+        except ValueError:
+            raise Exception("The timeout must be a number in seconds")
+        if timeout_value <= 0:
+            raise Exception("The Timeout must be greater than 0")
+
+    return timeout
+
 try:
     from EmailGPT import EmailGPT
-    from gpt_consts import URL # type: ignore
+    from gpt_consts import URL, DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT, GET_READ_TIMEOUT # type: ignore
 
     module = GetParams("module")  # Get command executed
     session = GetParams("session")  # Get Session name
@@ -63,14 +75,17 @@ try:
     if module == "connect":
         api_key = GetParams("api_key")
         url = GetParams("url")
-        
+        connect_timeout = GetParams("connect_timeout") or ""
+        read_timeout = GetParams("read_timeout") or ""
+
         if url not in URL.keys():
             SetVar(result, False)
             raise ValueError("The URL provided does not correspond to a valid EmailGPT Server. Please check the URL and try again.")
 
         if api_key:
+            timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(read_timeout, DEFAULT_READ_TIMEOUT))
             mod_emailgpt_session = EmailGPT(api_key, url)
-            isConnected = mod_emailgpt_session.connect()
+            isConnected = mod_emailgpt_session.connect(timeout=timeout)
 
             SetVar(result, isConnected)
 
@@ -81,15 +96,22 @@ try:
             raise ValueError("Api Key is required")
 
     if module == "get_tasks_list":
-        uuids = mod_emailgpt_session.get_tasks_list()
+        connect_timeout = GetParams("connect_timeout") or ""
+        get_read_timeout = GetParams("get_read_timeout") or ""
+
+        timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(get_read_timeout, GET_READ_TIMEOUT))
+        uuids = mod_emailgpt_session.get_tasks_list(timeout=timeout)
 
         SetVar(result, uuids)
 
     if module == "get_task_results":
         task_uuid = GetParams("task_id")
+        connect_timeout = GetParams("connect_timeout") or ""
+        get_read_timeout = GetParams("get_read_timeout") or ""
 
         if task_uuid:
-            task = mod_emailgpt_session.get_task_results(task_uuid)
+            timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(get_read_timeout, GET_READ_TIMEOUT))
+            task = mod_emailgpt_session.get_task_results(task_uuid, timeout=timeout)
 
             SetVar(result, task)
 

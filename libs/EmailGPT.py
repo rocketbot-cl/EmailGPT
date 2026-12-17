@@ -1,20 +1,20 @@
 from gpt_services import connect, get_task, get_tasks
-from gpt_consts import URL
+from gpt_consts import URL, DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT, GET_READ_TIMEOUT
 
 class EmailGPT:
     def __init__(self, api_key, url):
         self.api_key = api_key
-        self.url_server = URL.get(url)
+        self.url_server = URL.get(url, "")
 
-    def get_tasks_list(self) -> list[str]:
-        res = get_tasks(self.api_key, self.url_server)
+    def get_tasks_list(self, timeout: tuple[float, float] = (DEFAULT_CONNECT_TIMEOUT, GET_READ_TIMEOUT)) -> list[str]:
+        res = get_tasks(self.api_key, self.url_server, timeout=timeout)
         if res.ok:
             tasks = res.json().get("data", [])
             return [task["uuid"] for task in tasks]
         return []
 
-    def get_task_results(self, uuid: str) -> list[dict] | bool:
-        res = get_tasks(self.api_key, self.url_server)
+    def get_task_results(self, uuid: str, timeout: tuple[float, float] = (DEFAULT_CONNECT_TIMEOUT, GET_READ_TIMEOUT)) -> list[dict] | bool:
+        res = get_tasks(self.api_key, self.url_server, timeout=timeout)
         if res.ok:
             tasks: list[dict] = res.json().get("data", [])
             if len(tasks) == 0:
@@ -41,8 +41,8 @@ class EmailGPT:
             return False
         return False
 
-    def connect(self) -> bool:
-        res = connect(self.api_key, self.url_server)
+    def connect(self, timeout: tuple[float, float] = (DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT)) -> bool:
+        res = connect(self.api_key, self.url_server, timeout=timeout)
         if res.ok:
             return res.json().get("status", False)
         return False
