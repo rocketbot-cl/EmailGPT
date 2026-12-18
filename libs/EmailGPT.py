@@ -22,7 +22,7 @@ class EmailGPT:
 
             task = list(filter(lambda task: task["uuid"] == uuid, tasks))[0]
 
-            task_res = get_task(self.api_key, task["id"], self.url_server)
+            task_res = get_task(self.api_key, task["id"], self.url_server, timeout=timeout)
 
             if task_res.ok:
                 task_data = task_res.json().get("data", {})
