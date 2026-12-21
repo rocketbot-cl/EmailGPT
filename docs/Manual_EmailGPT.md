@@ -1,3 +1,7 @@
+
+
+
+
 # EmailGPT
   
 This module connects to the EmailGPT via API key  
@@ -21,6 +25,8 @@ This command allows you to connect to EmailGPT by indicating the server and the 
 | --- | --- | --- |
 |EmailGPT URL|EmailGPT server URL|https://emailgpt.rocketbot.com|
 |EmailGPT API key|EmailGPT API key used for the connection.|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9|
+|Connection timeout (sec)|Maximum seconds to establish the connection with EmailGPT. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the connection response. Default 300 (5 min). If exceeded, the command raises an error.|300|
 |Assign result to variable|Name of the variable where the result of the execution of the command will be assigned.|result|
 
 ### Get tasks list
@@ -29,6 +35,8 @@ Returns the list of active or paused tasks from your EmailGPT account.
 |Parameters|Description|example|
 | --- | --- | --- |
 |Assign result to variable|Name of the variable where the result of the execution of the command will be assigned.|result|
+|Connection timeout (sec)|Maximum seconds to establish the connection with EmailGPT. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.|60|
 
 ### Get task results
   
@@ -36,4 +44,6 @@ Returns the results of a task by its ID.
 |Parameters|Description|example|
 | --- | --- | --- |
 |Task ID|ID of the task you want to get|84cae6f07f7acb7df36b|
+|Connection timeout (sec)|Maximum seconds to establish the connection with EmailGPT. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.|60|
 |Assign result to variable|Name of the variable where the result of the execution of the command will be assigned.|result|

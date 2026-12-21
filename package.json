@@ -7,7 +7,7 @@
 		"pr": "Este módulo se conecta ao EmailGPT via chave API"
 	},
 	"disclaimer": "THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"license": "MIT",
 	"homepage": "http://rocketbot.com/",
 	"linux": true,
@@ -78,6 +78,48 @@
 						"id": "api_key",
 						"css": "col-md-6"
 					},
+                    {
+                        "type": "input",
+                        "placeholder": {
+                            "es": "30",
+                            "en": "30",
+                            "pr": "30"
+                        },
+                        "title": {
+                            "es": "Tiempo para conectar (seg):",
+                            "en": "Connection timeout (sec):",
+                            "pr": "Tempo para conectar (seg):"
+                        },
+                        "description": {
+                            "es": "Segundos máximos para establecer la conexión con EmailGPT. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with EmailGPT. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o EmailGPT. Padrão 30."
+                        },
+                        "id": "connect_timeout",
+                        "css": "col-md-6",
+                        "required": false
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                            "es": "300",
+                            "en": "300",
+                            "pr": "300"
+                        },
+                        "title": {
+                            "es": "Tiempo máximo de respuesta (seg):",
+                            "en": "Response timeout (sec):",
+                            "pr": "Tempo máximo de resposta (seg):"
+                        },
+                        "description": {
+                            "es": "Segundos máximos de espera de la respuesta de la conexion. Por defecto 300 (5 min). Si se supera, el comando lanza un error.",
+                            "en": "Maximum seconds to wait for the connection response. Default 300 (5 min). If exceeded, the command raises an error.",
+                            "pr": "Segundos máximos de espera da resposta da conexão. Padrão 300 (5 min). Se excedido, o comando gera um erro."
+                        },
+                        "id": "read_timeout",
+                        "css": "col-md-6",
+                        "required": false
+                    },
 					{
 						"type": "input",
 						"placeholder": "result",
@@ -148,7 +190,49 @@
 						"remove_vars": true,
 						"id": "result",
 						"css": "col-md-12"
-					}
+					},
+                    {
+                        "type": "input",
+                        "placeholder": {
+                            "es": "30",
+                            "en": "30",
+                            "pr": "30"
+                        },
+                        "title": {
+                            "es": "Tiempo para conectar (seg):",
+                            "en": "Connection timeout (sec):",
+                            "pr": "Tempo para conectar (seg):"
+                        },
+                        "description": {
+                            "es": "Segundos máximos para establecer la conexión con EmailGPT. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with EmailGPT. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o EmailGPT. Padrão 30."
+                        },
+                        "id": "connect_timeout",
+                        "css": "col-md-6",
+                        "required": false
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                            "es": "60",
+                            "en": "60",
+                            "pr": "60"
+                        },
+                        "title": {
+                            "es": "Tiempo máximo de respuesta (seg):",
+                            "en": "Response timeout (sec):",
+                            "pr": "Tempo máximo de resposta (seg):"
+                        },
+                        "description": {
+                            "es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+                            "en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+                            "pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+                        },
+                        "id": "get_read_timeout",
+                        "css": "col-md-6",
+                        "required": false
+                    }
 				]
 			},
 			"video_youtube": "",
@@ -202,6 +286,48 @@
 						"id": "task_id",
 						"css": "col-md-6"
 					},
+                    {
+                        "type": "input",
+                        "placeholder": {
+                            "es": "30",
+                            "en": "30",
+                            "pr": "30"
+                        },
+                        "title": {
+                            "es": "Tiempo para conectar (seg):",
+                            "en": "Connection timeout (sec):",
+                            "pr": "Tempo para conectar (seg):"
+                        },
+                        "description": {
+                            "es": "Segundos máximos para establecer la conexión con EmailGPT. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with EmailGPT. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o EmailGPT. Padrão 30."
+                        },
+                        "id": "connect_timeout",
+                        "css": "col-md-6",
+                        "required": false
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                            "es": "60",
+                            "en": "60",
+                            "pr": "60"
+                        },
+                        "title": {
+                            "es": "Tiempo máximo de respuesta (seg):",
+                            "en": "Response timeout (sec):",
+                            "pr": "Tempo máximo de resposta (seg):"
+                        },
+                        "description": {
+                            "es": "Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.",
+                            "en": "Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.",
+                            "pr": "Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro."
+                        },
+                        "id": "get_read_timeout",
+                        "css": "col-md-6",
+                        "required": false
+                    },
 					{
 						"type": "input",
 						"placeholder": "result",

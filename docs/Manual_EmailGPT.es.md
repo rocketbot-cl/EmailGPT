@@ -1,3 +1,7 @@
+
+
+
+
 # EmailGPT
   
 Este módulo se conecta a EmailGPT a través de la clave API  
@@ -21,6 +25,8 @@ Este comando te permite conectarte a EmailGPT indicando el servidor y la clave A
 | --- | --- | --- |
 |URL de EmailGPT|URL del servidor de EmailGPT|https://emailgpt.rocketbot.com|
 |Api key de EmailGPT|Clave de API de EmailGPT utilizada para la conexión.|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con EmailGPT. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta de la conexion. Por defecto 300 (5 min). Si se supera, el comando lanza un error.|300|
 |Asignar resultado a variable|Nombre de la variable donde se asignará el resultado de la execución del comando.|result|
 
 ### Obtener lista de tareas
@@ -29,6 +35,8 @@ Devuelve la lista de tareas activas o pausadas de tu cuenta de EmailGPT.
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
 |Asignar resultado a variable|Nombre de la variable donde se asignará el resultado de la execución del comando.|result|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con EmailGPT. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.|60|
 
 ### Obtener resultados de una tarea
   
@@ -36,4 +44,6 @@ Devuelve los resultados de una tarea por su ID.
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
 |ID de la tarea|ID de la tarea que se desea obtener|84cae6f07f7acb7df36b|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con EmailGPT. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.|60|
 |Asignar resultado a variable|Nombre de la variable donde se asignará el resultado de la execución del comando.|result|
